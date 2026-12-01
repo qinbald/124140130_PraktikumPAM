@@ -24,7 +24,7 @@ fun App() {
         ) {
             Text("Halo, Stevan Immanuel Simbolon")
             Text("NIM : 124140130")
-            Text("Platform saat ini : ${Greeting().greet()}")
+            Text("Platform saat ini : ${getPlatform().name}")
         }
     }
 }
