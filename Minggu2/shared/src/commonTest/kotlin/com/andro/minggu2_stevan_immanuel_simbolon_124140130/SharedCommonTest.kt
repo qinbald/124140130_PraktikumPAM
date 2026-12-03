@@ -1,5 +1,6 @@
 package com.andro.minggu2_stevan_immanuel_simbolon_124140130
 
+import com.andro.Stevan_124140130.NewsFeedSimulator
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
