@@ -9,7 +9,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
 
+fun ulangi(kali: Int, aksi: (Int) -> Unit) {
+    for (i in 1..kali) aksi(i)
+}
+
 fun main() = runBlocking {
+    ulangi(3) { println("Laporan ke-$it") }
     println(muatAman(7))
     println(muatAman(0))
     pantauStatus(7)
