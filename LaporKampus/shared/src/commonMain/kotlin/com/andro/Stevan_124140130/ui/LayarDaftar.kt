@@ -16,10 +16,17 @@ import com.andro.Stevan_124140130.model.Laporan
 fun LayarDaftar(semua: List<Laporan>) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("LaporKampus", fontSize = 28.sp)
         Text("${semua.size} laporan aktif", color = Color.Gray)
-        semua.take(3).forEach { Text(it.judul) }
+
+        val tiga = semua.take(3)
+        // Cara 1: pakai nilai default (ringkas = false, onKlik = {})
+        if (tiga.isNotEmpty()) KartuLaporan(tiga[0])
+        // Cara 2: named argument ringkas = true (lokasi disembunyikan)
+        if (tiga.size > 1) KartuLaporan(tiga[1], ringkas = true)
+        // Cara 3: trailing lambda untuk onKlik
+        if (tiga.size > 2) KartuLaporan(tiga[2]) { println("Klik: ${tiga[2].judul}") }
     }
 }
