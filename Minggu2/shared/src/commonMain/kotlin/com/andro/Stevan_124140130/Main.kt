@@ -1,15 +1,20 @@
 package com.andro.Stevan_124140130
 
-import com.andro.Stevan_124140130.data.ambilLaporan
-import com.andro.Stevan_124140130.data.ambilRiwayat
-import kotlinx.coroutines.async
-import kotlinx.coroutines.launch
+import com.andro.Stevan_124140130.data.muatAman
+import com.andro.Stevan_124140130.data.pantauStatus
+import com.andro.Stevan_124140130.model.StatusLaporan
+import com.andro.Stevan_124140130.model.label
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
-    launch { println("Notifikasi terkirim") }
-    val laporan = async { ambilLaporan(7) }
-    val riwayat = async { ambilRiwayat(7) }
-    println(laporan.await().judul)
-    println(riwayat.await())
+    println(muatAman(7))
+    println(muatAman(0))
+    pantauStatus(7)
+        .onEach { if (it is StatusLaporan.Selesai) error("koneksi putus") }
+        .map { it.label() }
+        .catch { emit("Status tidak bisa dimuat") }
+        .collect { println(it) }
 }
