@@ -11,6 +11,7 @@ import com.andro.Stevan_124140130.model.StatusLaporan
 import com.andro.Stevan_124140130.model.label
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import com.andro.Stevan_124140130.ui.SapaanPelapor
 
 @Composable
 fun App() {
@@ -37,6 +38,7 @@ fun App() {
                     text = "LaporKampus",
                     style = MaterialTheme.typography.headlineSmall
                 )
+                SapaanPelapor(nama = "Stevan")
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
