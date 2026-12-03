@@ -1,62 +1,25 @@
 package com.andro.Stevan_124140130
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.andro.Stevan_124140130.data.muatAman
-import com.andro.Stevan_124140130.data.pantauStatus
+import com.andro.Stevan_124140130.model.Laporan
 import com.andro.Stevan_124140130.model.StatusLaporan
-import com.andro.Stevan_124140130.model.label
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.map
-import com.andro.Stevan_124140130.ui.SapaanPelapor
+import com.andro.Stevan_124140130.ui.LayarDaftar
 
 @Composable
 fun App() {
-    var ringkasan by remember { mutableStateOf("Memuat laporan...") }
-    val statusLog = remember { mutableStateListOf<String>() }
-
-    LaunchedEffect(Unit) {
-        ringkasan = muatAman(7)
-        pantauStatus(7)
-            .map { it.label() }
-            .catch { emit("Status tidak bisa dimuat") }
-            .collect { statusLog.add(it) }
-    }
+    val daftarContoh = listOf(
+        Laporan(1, "Proyektor mati", "GKU 1 R201", null, StatusLaporan.Baru),
+        Laporan(2, "AC tidak dingin", "Gedung C R104", null, StatusLaporan.Diproses("Pak Joko")),
+        Laporan(3, "Keran toilet bocor", "Asrama TB 2", null, StatusLaporan.Selesai("Sudah diganti"))
+    )
 
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = "LaporKampus",
-                    style = MaterialTheme.typography.headlineSmall
-                )
-                SapaanPelapor(nama = "Stevan")
-                Card(modifier = Modifier.fillMaxWidth()) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        Text(
-                            text = "Ringkasan Laporan",
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(text = ringkasan)
-                    }
-                }
-                Text(
-                    text = "Riwayat Status:",
-                    style = MaterialTheme.typography.titleMedium
-                )
-                statusLog.forEach { item ->
-                    Text(text = "• $item")
-                }
-            }
+            LayarDaftar(semua = daftarContoh)
         }
     }
 }
