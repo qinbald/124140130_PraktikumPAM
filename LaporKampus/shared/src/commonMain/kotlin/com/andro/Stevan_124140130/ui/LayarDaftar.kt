@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -26,12 +28,13 @@ fun LayarDaftar(semua: List<Laporan>) {
         Text("LaporKampus", fontSize = 28.sp)
         Text("${belumSelesaiTerbaru.size} laporan aktif", color = Color.Gray)
 
-        val tampil = belumSelesaiTerbaru.take(3)
-        // Cara 1: pakai nilai default (ringkas = false, onKlik = {})
-        if (tampil.isNotEmpty()) KartuLaporan(tampil[0])
-        // Cara 2: named argument ringkas = true (lokasi disembunyikan)
-        if (tampil.size > 1) KartuLaporan(tampil[1], ringkas = true)
-        // Cara 3: trailing lambda untuk onKlik
-        if (tampil.size > 2) KartuLaporan(tampil[2]) { println("Klik: ${tampil[2].judul}") }
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(belumSelesaiTerbaru, key = { it.id }) { laporan ->
+                KartuLaporan(laporan)
+            }
+        }
     }
 }

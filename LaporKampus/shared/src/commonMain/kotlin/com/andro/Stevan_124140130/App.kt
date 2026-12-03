@@ -11,15 +11,19 @@ import com.andro.Stevan_124140130.ui.LayarDaftar
 
 @Composable
 fun App() {
-    val daftarContoh = listOf(
-        Laporan(1, "Proyektor mati", "GKU 1 R201", null, StatusLaporan.Baru),
-        Laporan(2, "AC tidak dingin", "Gedung C R104", null, StatusLaporan.Diproses("Pak Joko")),
-        Laporan(3, "Keran toilet bocor", "Asrama TB 2", null, StatusLaporan.Selesai("Sudah diganti"))
-    )
+    val daftar200 = List(200) { index ->
+        val id = index + 1
+        val status = when (id % 3) {
+            1 -> StatusLaporan.Baru
+            2 -> StatusLaporan.Diproses("Pak Joko")
+            else -> StatusLaporan.Selesai("Sudah ditangani")
+        }
+        Laporan(id, "Laporan #$id", "GKU ${(id % 3) + 1} R${100 + id}", null, status)
+    }
 
     MaterialTheme {
         Surface(modifier = Modifier.fillMaxSize()) {
-            LayarDaftar(semua = daftarContoh)
+            LayarDaftar(semua = daftar200)
         }
     }
 }
