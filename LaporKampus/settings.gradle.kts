@@ -1,4 +1,4 @@
-rootProject.name = "Minggu2_Stevan_Immanuel_Simbolon_124140130"
+rootProject.name = "LaporKampus"
 
 pluginManagement {
     repositories {
