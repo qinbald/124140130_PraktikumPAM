@@ -7,6 +7,6 @@ Repositori ini berisi kumpulan tugas dan proyek Praktikum Aplikasi Mobile menggu
 
 ## Daftar Proyek Praktikum
 
-* 📁 **[Minggu 1](./Minggu1)**
-* 📁 **[Minggu 2](./Minggu2)**
+* 📁 **[pofile](profile)**
+* 📁 **[LaporKampus](./LaporKampus)**
 * 📁 **[Minggu 3](./Minggu3)**
