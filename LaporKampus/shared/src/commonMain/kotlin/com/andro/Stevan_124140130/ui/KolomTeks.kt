@@ -8,11 +8,14 @@ import androidx.compose.runtime.Composable
 fun KolomTeks(
     label: String,
     value: String,
-    onValueChange: (String) -> Unit
+    onValueChange: (String) -> Unit,
+    pesanGalat: String? = null
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label) }
+        label = { Text(label) },
+        isError = pesanGalat != null,
+        supportingText = { pesanGalat?.let { Text(it) } }
     )
 }

@@ -18,9 +18,9 @@ fun FormLaporan() {
     var deskripsi by remember { mutableStateOf("") }
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        KolomTeks("Judul", judul) { judul = it }
-        KolomTeks("Lokasi", lokasi) { lokasi = it }
-        KolomTeks("Deskripsi", deskripsi) { deskripsi = it }
+        KolomTeks("Judul", judul, onValueChange = { judul = it })
+        KolomTeks("Lokasi", lokasi, onValueChange = { lokasi = it })
+        KolomTeks("Deskripsi", deskripsi, onValueChange = { deskripsi = it })
         Text("Pratinjau: $judul di $lokasi")
         Button(onClick = {
             judul = ""

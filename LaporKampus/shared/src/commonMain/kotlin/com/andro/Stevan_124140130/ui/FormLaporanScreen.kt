@@ -18,7 +18,12 @@ fun FormLaporanScreen(
 ) {
     val state by vm.uiState.collectAsState()
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        KolomTeks("Judul", state.judul, vm::ubahJudul)
+        KolomTeks(
+            label = "Judul",
+            value = state.judul,
+            onValueChange = vm::ubahJudul,
+            pesanGalat = state.galatJudul
+        )
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
         Button(onClick = vm::kirim, enabled = state.bisaKirim) {
             Text(if (state.sedangMengirim) "Mengirim" else "Kirim")
