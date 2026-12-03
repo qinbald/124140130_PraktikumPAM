@@ -11,22 +11,27 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.andro.Stevan_124140130.model.Laporan
+import com.andro.Stevan_124140130.model.StatusLaporan
 
 @Composable
 fun LayarDaftar(semua: List<Laporan>) {
+    val belumSelesaiTerbaru = semua
+        .filter { it.status !is StatusLaporan.Selesai }
+        .sortedByDescending { it.id }
+
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text("LaporKampus", fontSize = 28.sp)
-        Text("${semua.size} laporan aktif", color = Color.Gray)
+        Text("${belumSelesaiTerbaru.size} laporan aktif", color = Color.Gray)
 
-        val tiga = semua.take(3)
+        val tampil = belumSelesaiTerbaru.take(3)
         // Cara 1: pakai nilai default (ringkas = false, onKlik = {})
-        if (tiga.isNotEmpty()) KartuLaporan(tiga[0])
+        if (tampil.isNotEmpty()) KartuLaporan(tampil[0])
         // Cara 2: named argument ringkas = true (lokasi disembunyikan)
-        if (tiga.size > 1) KartuLaporan(tiga[1], ringkas = true)
+        if (tampil.size > 1) KartuLaporan(tampil[1], ringkas = true)
         // Cara 3: trailing lambda untuk onKlik
-        if (tiga.size > 2) KartuLaporan(tiga[2]) { println("Klik: ${tiga[2].judul}") }
+        if (tampil.size > 2) KartuLaporan(tampil[2]) { println("Klik: ${tampil[2].judul}") }
     }
 }
