@@ -10,4 +10,4 @@ Repositori ini berisi kumpulan tugas dan proyek Praktikum Aplikasi Mobile menggu
 * 📁 **[pofile](profile)**
 * 📁 **[NewsFeed](./NewsFeed)**
 * 📁 **[LaporKampus](./LaporKampus)**
-* 📁 **[Minggu 3](./Minggu3)**
+* 📁 **[Minggu 3](MyProfileApp)**
