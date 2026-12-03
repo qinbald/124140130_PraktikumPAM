@@ -2,6 +2,7 @@ package com.andro.Stevan_124140130.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,5 +22,12 @@ fun FormLaporan() {
         KolomTeks("Lokasi", lokasi) { lokasi = it }
         KolomTeks("Deskripsi", deskripsi) { deskripsi = it }
         Text("Pratinjau: $judul di $lokasi")
+        Button(onClick = {
+            judul = ""
+            lokasi = ""
+            deskripsi = ""
+        }) {
+            Text("Kosongkan")
+        }
     }
 }
