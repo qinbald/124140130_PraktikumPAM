@@ -2,8 +2,10 @@ package com.andro.Stevan_124140130.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -14,6 +16,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun FormLaporanScreen(
+    selesai: () -> Unit = {},
     vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
 ) {
     val state by vm.uiState.collectAsState()
@@ -25,8 +28,13 @@ fun FormLaporanScreen(
             pesanGalat = state.galatJudul
         )
         KolomTeks("Lokasi", state.lokasi, vm::ubahLokasi)
-        Button(onClick = vm::kirim, enabled = state.bisaKirim) {
-            Text(if (state.sedangMengirim) "Mengirim" else "Kirim")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = vm::kirim, enabled = state.bisaKirim) {
+                Text(if (state.sedangMengirim) "Mengirim" else "Kirim")
+            }
+            OutlinedButton(onClick = selesai) {
+                Text("Kembali")
+            }
         }
         state.pesan?.let { Text(it) }
     }
