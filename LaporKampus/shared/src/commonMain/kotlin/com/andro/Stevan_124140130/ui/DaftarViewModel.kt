@@ -20,7 +20,9 @@ class DaftarViewModel(private val sumber: Sumber<Laporan>) : ViewModel() {
         viewModelScope.launch {
             _uiState.value = DaftarUiState.Memuat
             _uiState.value = try {
-                DaftarUiState.Berhasil(sumber.semua())
+                val hasil = sumber.semua()
+                if (hasil.isEmpty()) DaftarUiState.Kosong
+                else DaftarUiState.Berhasil(hasil)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

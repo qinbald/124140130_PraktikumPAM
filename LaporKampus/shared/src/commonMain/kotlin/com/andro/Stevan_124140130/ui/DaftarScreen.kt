@@ -25,8 +25,20 @@ fun DaftarScreen(
         when (val s = state) {
             DaftarUiState.Memuat -> CircularProgressIndicator()
             is DaftarUiState.Berhasil -> LayarDaftar(s.laporan, bukaDetail, bukaForm)
+            DaftarUiState.Kosong -> PesanKosong(bukaForm)
             is DaftarUiState.Gagal -> PesanGagal(s.pesan, vm::muat)
         }
+    }
+}
+
+@Composable
+fun PesanKosong(onBuatLaporan: () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text("Belum ada laporan")
+        Button(onClick = onBuatLaporan) { Text("Lapor") }
     }
 }
 
