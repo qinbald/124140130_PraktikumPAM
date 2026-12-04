@@ -10,6 +10,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -21,9 +22,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.andro.Stevan124140130.db.LaporanEntity
+import com.andro.Stevan_124140130.data.DriverFactory
 import com.andro.Stevan_124140130.data.LaporanApi
 import com.andro.Stevan_124140130.data.SumberLaporanJaringan
 import com.andro.Stevan_124140130.data.buatClient
+import com.andro.Stevan_124140130.db.LaporKampusDb
 import com.andro.Stevan_124140130.ui.DaftarScreen
 import com.andro.Stevan_124140130.ui.DaftarViewModel
 import com.andro.Stevan_124140130.ui.DetailViewModel
@@ -34,7 +38,20 @@ import com.andro.Stevan_124140130.ui.LayarDetail
 import com.andro.Stevan_124140130.ui.LayarProfil
 
 @Composable
-fun App() = MaterialTheme {
+fun App(driverFactory: DriverFactory) = MaterialTheme {
+    val db = remember { LaporKampusDb(driverFactory.createDriver()) }
+    val q = remember { db.laporanQueries }
+
+    LaunchedEffect(Unit) {
+        q.simpan(7, "AC mati", "GKU 1 R201", "Diproses", "Pak Joko")
+        q.simpan(8, "Kursi patah", "GKU 2 R305", "Baru", null)
+
+        val semua: List<LaporanEntity> = q.semua().executeAsList()
+        val satu: LaporanEntity? = q.byId(7).executeAsOneOrNull()
+        println(semua.map { it.judul })
+        println(satu?.petugas)
+    }
+
     Surface(modifier = Modifier.fillMaxSize()) {
         LaporKampusApp()
     }
