@@ -2,18 +2,18 @@ CREATE TABLE LaporanEntity (
     id INTEGER NOT NULL PRIMARY KEY,
     judul TEXT NOT NULL,
     lokasi TEXT NOT NULL,
-    fotoUrl TEXT,
-    status TEXT NOT NULL DEFAULT 'Baru',
-    petugas TEXT,
-    catatan TEXT
+    status TEXT NOT NULL,
+    petugas TEXT
 );
 
 semua:
 SELECT * FROM LaporanEntity ORDER BY id DESC;
 
-ambil:
+byId:
 SELECT * FROM LaporanEntity WHERE id = ?;
 
 simpan:
-INSERT OR REPLACE INTO LaporanEntity(id, judul, lokasi, fotoUrl, status, petugas, catatan)
-VALUES (?, ?, ?, ?, ?, ?, ?);
+INSERT OR REPLACE INTO LaporanEntity VALUES (?, ?, ?, ?, ?);
+
+hapusSemua:
+DELETE FROM LaporanEntity;
