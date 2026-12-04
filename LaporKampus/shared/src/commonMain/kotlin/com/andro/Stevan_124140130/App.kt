@@ -40,7 +40,7 @@ fun LaporKampusApp() {
             TAB.forEach { tab ->
                 NavigationBarItem(
                     selected = entry?.destination?.hasRoute(tab.rute::class) == true,
-                    onClick = { nav.navigate(tab.rute) },
+                    onClick = { pindahTab(nav, tab.rute) },
                     icon = { Icon(tab.ikon, contentDescription = null) },
                     label = { Text(tab.label) }
                 )
