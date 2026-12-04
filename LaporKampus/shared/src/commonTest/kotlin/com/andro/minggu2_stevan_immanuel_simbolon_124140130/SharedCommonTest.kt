@@ -1,5 +1,6 @@
 package com.andro.minggu2_stevan_immanuel_simbolon_124140130
 
+import com.andro.Stevan_124140130.artiStatus
 import com.andro.Stevan_124140130.data.muatAman
 import com.andro.Stevan_124140130.data.pantauStatus
 import com.andro.Stevan_124140130.model.StatusLaporan
@@ -32,5 +33,13 @@ class SharedCommonTest {
         assertTrue(statuses.first() is StatusLaporan.Baru)
         assertTrue(statuses.last() is StatusLaporan.Selesai)
         assertTrue(statuses.last().label().isNotBlank())
+    }
+
+    @Test
+    fun testArtiStatus() {
+        assertEquals("berhasil", artiStatus(200))
+        assertEquals("dialihkan", artiStatus(301))
+        assertEquals("permintaan kita keliru", artiStatus(404))
+        assertEquals("server bermasalah", artiStatus(503))
     }
 }

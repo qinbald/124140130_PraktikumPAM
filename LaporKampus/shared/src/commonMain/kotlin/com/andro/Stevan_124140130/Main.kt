@@ -9,6 +9,14 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
 
+fun artiStatus(kode: Int): String = when (kode / 100) {
+    2 -> "berhasil"
+    3 -> "dialihkan"
+    4 -> "permintaan kita keliru"
+    5 -> "server bermasalah"
+    else -> "lainnya"
+}
+
 fun ulangi(kali: Int, aksi: (Int) -> Unit) {
     for (i in 1..kali) aksi(i)
 }
@@ -22,4 +30,7 @@ fun main() = runBlocking {
         .map { it.label() }
         .catch { emit("Status tidak bisa dimuat") }
         .collect { println(it) }
+    for (kode in listOf(200, 201, 301, 404, 503)) {
+        println("$kode: ${artiStatus(kode)}")
+    }
 }
