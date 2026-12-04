@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.andro.Stevan_124140130.data.PenyimpananLaporan
 import com.andro.Stevan_124140130.model.Laporan
+import com.andro.Stevan_124140130.model.StatusLaporan
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -15,7 +16,7 @@ sealed class DetailUiState {
     data object TidakDitemukan : DetailUiState()
 }
 
-class DetailViewModel(id: Int) : ViewModel() {
+class DetailViewModel(private val id: Int) : ViewModel() {
     val uiState: StateFlow<DetailUiState> = PenyimpananLaporan.daftar
         .map { semua ->
             val laporan = semua.find { it.id == id }
@@ -23,4 +24,8 @@ class DetailViewModel(id: Int) : ViewModel() {
             else DetailUiState.Ada(laporan)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DetailUiState.Memuat)
+
+    fun ubahStatus(statusBaru: StatusLaporan) {
+        PenyimpananLaporan.ubahStatus(id, statusBaru)
+    }
 }

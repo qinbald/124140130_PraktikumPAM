@@ -65,7 +65,11 @@ fun LaporKampusApp() {
                 val id = entry.toRoute<RuteDetail>().id
                 val vm = viewModel { DetailViewModel(id) }
                 val state by vm.uiState.collectAsState()
-                LayarDetail(state, kembali = { nav.popBackStack() })
+                LayarDetail(
+                    state = state,
+                    kembali = { nav.popBackStack() },
+                    onUbahStatus = vm::ubahStatus
+                )
             }
             composable<RuteForm> {
                 FormLaporanScreen(selesai = { nav.popBackStack() })

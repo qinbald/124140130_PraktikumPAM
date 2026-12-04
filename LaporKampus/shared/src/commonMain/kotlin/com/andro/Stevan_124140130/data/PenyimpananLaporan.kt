@@ -20,4 +20,8 @@ object PenyimpananLaporan {
     fun tambah(judul: String, lokasi: String) = _daftar.update { lama ->
         lama + Laporan(lama.size + 1, judul, lokasi, null)
     }
+
+    fun ubahStatus(id: Int, statusBaru: StatusLaporan) = _daftar.update { lama ->
+        lama.map { if (it.id == id) it.copy(status = statusBaru) else it }
+    }
 }
