@@ -2,31 +2,33 @@ package com.andro.Stevan_124140130.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.andro.Stevan_124140130.data.Sumber
-import com.andro.Stevan_124140130.data.pesanUntuk
+import com.andro.Stevan_124140130.data.SumberLaporanOffline
 import com.andro.Stevan_124140130.model.Laporan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class DaftarViewModel(private val sumber: Sumber<Laporan>) : ViewModel() {
-    private val _uiState = MutableStateFlow<DaftarUiState>(DaftarUiState.Memuat)
-    val uiState = _uiState.asStateFlow()
+class DaftarViewModel(private val sumber: SumberLaporanOffline) : ViewModel() {
+    val laporan: StateFlow<List<Laporan>> = sumber.pantauSemua()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+    private val _pesan = MutableStateFlow<String?>(null)
+    val pesan = _pesan.asStateFlow()
 
-    init { muat() }
+    init { segarkan() }
 
-    fun muat() {
+    fun segarkan() {
         viewModelScope.launch {
-            _uiState.value = DaftarUiState.Memuat
-            _uiState.value = try {
-                val hasil = sumber.semua()
-                if (hasil.isEmpty()) DaftarUiState.Kosong
-                else DaftarUiState.Berhasil(hasil)
+            _pesan.value = try {
+                sumber.segarkan()
+                null
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                DaftarUiState.Gagal(pesanUntuk(e))
+                "Offline. Menampilkan data terakhir."
             }
         }
     }
