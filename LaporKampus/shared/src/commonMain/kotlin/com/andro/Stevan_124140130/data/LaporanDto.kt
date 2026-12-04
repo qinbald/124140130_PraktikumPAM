@@ -7,23 +7,27 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class LaporanDto(
     val id: Int,
-    val judul: String,
-    val lokasi: String,
-    val status: String,
+    val title: String = "",
+    val body: String = "",
+    val userId: Int = 1,
+    val judul: String = "",
+    val lokasi: String = "",
+    val status: String = "Baru",
     val petugas: String? = null,
     val catatan: String? = null
 )
 
 @Serializable
 data class LaporanBaruDto(
-    val judul: String,
-    val lokasi: String
+    val title: String,
+    val body: String,
+    val userId: Int = 1
 )
 
 fun LaporanDto.keLaporan() = Laporan(
     id = id,
-    judul = judul,
-    lokasi = lokasi,
+    judul = judul.ifBlank { title.replaceFirstChar { it.uppercase() } },
+    lokasi = lokasi.ifBlank { "Gedung $userId" },
     fotoUrl = null,
     status = when (status) {
         "Diproses" -> StatusLaporan.Diproses(petugas.orEmpty())

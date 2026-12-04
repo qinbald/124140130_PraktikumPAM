@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -20,10 +21,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.andro.Stevan_124140130.data.LaporanApi
+import com.andro.Stevan_124140130.data.SumberLaporanJaringan
+import com.andro.Stevan_124140130.data.buatClient
+import com.andro.Stevan_124140130.ui.DaftarScreen
+import com.andro.Stevan_124140130.ui.DaftarViewModel
 import com.andro.Stevan_124140130.ui.DetailViewModel
 import com.andro.Stevan_124140130.ui.FormLaporanScreen
+import com.andro.Stevan_124140130.ui.FormLaporanViewModel
 import com.andro.Stevan_124140130.ui.LayarAsisten
-import com.andro.Stevan_124140130.ui.LayarDaftar
 import com.andro.Stevan_124140130.ui.LayarDetail
 import com.andro.Stevan_124140130.ui.LayarProfil
 
@@ -37,6 +43,7 @@ fun App() = MaterialTheme {
 @Composable
 fun LaporKampusApp() {
     val nav = rememberNavController()
+    val sumber = remember { SumberLaporanJaringan(LaporanApi(buatClient())) }
     Scaffold(bottomBar = {
         NavigationBar {
             val entry by nav.currentBackStackEntryAsState()
@@ -56,23 +63,30 @@ fun LaporKampusApp() {
             modifier = Modifier.padding(padding)
         ) {
             composable<RuteBeranda> {
-                LayarDaftar(
+                val vm = viewModel { DaftarViewModel(sumber) }
+                DaftarScreen(
+                    vm = vm,
                     bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
                     bukaForm = { nav.navigate(RuteForm) }
                 )
             }
             composable<RuteDetail> { entry ->
                 val id = entry.toRoute<RuteDetail>().id
-                val vm = viewModel { DetailViewModel(id) }
+                val vm = viewModel { DetailViewModel(id, sumber) }
                 val state by vm.uiState.collectAsState()
                 LayarDetail(
                     state = state,
                     kembali = { nav.popBackStack() },
-                    onUbahStatus = vm::ubahStatus
+                    onUbahStatus = vm::ubahStatus,
+                    onCobaLagi = vm::muat
                 )
             }
             composable<RuteForm> {
-                FormLaporanScreen(selesai = { nav.popBackStack() })
+                val vm = viewModel { FormLaporanViewModel(sumber) }
+                FormLaporanScreen(
+                    selesai = { nav.popBackStack() },
+                    vm = vm
+                )
             }
             composable<RuteAsisten> {
                 LayarAsisten()

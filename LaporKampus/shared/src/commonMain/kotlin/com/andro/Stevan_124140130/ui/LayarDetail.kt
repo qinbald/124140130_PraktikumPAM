@@ -21,13 +21,15 @@ import com.andro.Stevan_124140130.model.StatusLaporan
 fun LayarDetail(
     state: DetailUiState,
     kembali: () -> Unit,
-    onUbahStatus: (StatusLaporan) -> Unit = {}
+    onUbahStatus: (StatusLaporan) -> Unit = {},
+    onCobaLagi: () -> Unit = {}
 ) {
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = kembali) { Text("Kembali") }
         when (state) {
             DetailUiState.Memuat -> CircularProgressIndicator()
             DetailUiState.TidakDitemukan -> Text("Laporan tidak ditemukan")
+            is DetailUiState.Gagal -> PesanGagal(state.pesan, onCobaLagi)
             is DetailUiState.Ada -> {
                 Text(state.laporan.judul, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Text(state.laporan.lokasi, color = Color.Gray)
