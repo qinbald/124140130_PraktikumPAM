@@ -88,7 +88,7 @@ fun LaporKampusApp(db: LaporKampusDb) {
                 )
             }
             composable<RuteForm> {
-                val vm = viewModel { FormLaporanViewModel(sumber) }
+                val vm = viewModel { FormLaporanViewModel(sumber, db.drafQueries) }
                 FormLaporanScreen(
                     selesai = { nav.popBackStack() },
                     vm = vm
